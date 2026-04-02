@@ -25,6 +25,13 @@ export type JournalEntry = {
   excerpt: string;
 };
 
+export type Collection = {
+  slug: string;
+  kicker: string;
+  title: string;
+  summary: string;
+};
+
 export const siteStats = [
   { label: "Founding categories", value: "6" },
   { label: "Seed objects", value: "18" },
@@ -175,7 +182,7 @@ export const featuredItems: Item[] = [
   },
 ];
 
-export const collections = [
+export const collections: Collection[] = [
   {
     slug: "weekend-ski-kit",
     kicker: "Cold weather",
@@ -218,6 +225,14 @@ export const journalEntries: JournalEntry[] = [
       "One body, one lens, one strap: enough structure to shoot more and think less about the bag.",
   },
 ];
+
+export function getCollections() {
+  return collections;
+}
+
+export function getJournalEntries() {
+  return journalEntries;
+}
 
 export function getCategoryBySlug(slug: string) {
   return categories.find((category) => category.slug === slug);

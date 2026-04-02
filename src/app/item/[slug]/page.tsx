@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { featuredItems, getItemBySlug } from "@/lib/site-data";
+import { getAllItems, getItemBySlug } from "@/lib/content";
 
 type ItemPageProps = {
   params: Promise<{
@@ -10,14 +10,15 @@ type ItemPageProps = {
 };
 
 export async function generateStaticParams() {
-  return featuredItems.map((item) => ({ slug: item.slug }));
+  const items = await getAllItems();
+  return items.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ItemPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const item = getItemBySlug(slug);
+  const item = await getItemBySlug(slug);
 
   if (!item) {
     return {};
@@ -31,7 +32,7 @@ export async function generateMetadata({
 
 export default async function ItemPage({ params }: ItemPageProps) {
   const { slug } = await params;
-  const item = getItemBySlug(slug);
+  const item = await getItemBySlug(slug);
 
   if (!item) {
     notFound();
@@ -40,7 +41,7 @@ export default async function ItemPage({ params }: ItemPageProps) {
   return (
     <main className="detail-shell">
       <nav className="detail-nav">
-        <Link href="/">Well Kept</Link>
+        <Link href="/">Home</Link>
         <Link href={`/category/${item.categorySlug}`}>{item.category}</Link>
       </nav>
 

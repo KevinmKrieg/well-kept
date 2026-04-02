@@ -1,13 +1,10 @@
 import Link from "next/link";
-import {
-  categories,
-  collections,
-  featuredItems,
-  journalEntries,
-  siteStats,
-} from "@/lib/site-data";
+import { getHomePageContent } from "@/lib/content";
 
-export default function Home() {
+export default async function Home() {
+  const { categories, collections, featuredItems, journalEntries, siteStats } =
+    await getHomePageContent();
+
   return (
     <main className="page-shell">
       <section className="hero-grid">
@@ -27,8 +24,8 @@ export default function Home() {
             <Link className="button-primary" href="/journal">
               Read the journal
             </Link>
-            <Link className="button-secondary" href="/category/watches">
-              Browse categories
+            <Link className="button-secondary" href="/collections">
+              Browse collections
             </Link>
           </div>
         </div>

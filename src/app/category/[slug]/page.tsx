@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { categories, getCategoryBySlug, getItemsByCategory } from "@/lib/site-data";
+import {
+  getAllCategories,
+  getCategoryBySlug,
+  getItemsByCategory,
+} from "@/lib/content";
 
 type CategoryPageProps = {
   params: Promise<{
@@ -10,6 +14,7 @@ type CategoryPageProps = {
 };
 
 export async function generateStaticParams() {
+  const categories = await getAllCategories();
   return categories.map((category) => ({ slug: category.slug }));
 }
 
@@ -17,7 +22,7 @@ export async function generateMetadata({
   params,
 }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const category = await getCategoryBySlug(slug);
 
   if (!category) {
     return {};
@@ -31,19 +36,19 @@ export async function generateMetadata({
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const category = await getCategoryBySlug(slug);
 
   if (!category) {
     notFound();
   }
 
-  const items = getItemsByCategory(slug);
+  const items = await getItemsByCategory(slug);
 
   return (
     <main className="detail-shell">
       <nav className="detail-nav">
-        <Link href="/">Well Kept</Link>
-        <Link href="/journal">Journal</Link>
+        <Link href="/">Home</Link>
+        <Link href="/collections">Collections</Link>
       </nav>
 
       <section className="detail-card">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { journalEntries } from "@/lib/site-data";
+import { getAllJournalEntries } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Journal",
@@ -8,11 +8,13 @@ export const metadata: Metadata = {
     "Essays, field notes, and buying context behind the Well Kept archive.",
 };
 
-export default function JournalPage() {
+export default async function JournalPage() {
+  const journalEntries = await getAllJournalEntries();
+
   return (
     <main className="detail-shell">
       <nav className="detail-nav">
-        <Link href="/">Well Kept</Link>
+        <Link href="/">Home</Link>
         <span>Journal</span>
       </nav>
 

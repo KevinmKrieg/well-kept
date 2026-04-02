@@ -10,8 +10,8 @@ shopping site.
 - Next.js App Router
 - TypeScript
 - Tailwind CSS v4
+- Sanity CMS scaffolding with local fallback content
 - Vercel for deployment
-- Structured seed data today, ready for Sanity integration next
 
 ## Local Development
 
@@ -28,13 +28,31 @@ Then start the app:
 pnpm dev
 ```
 
+## Sanity Setup
+
+The app will render from local seed data until these variables are provided:
+
+```bash
+NEXT_PUBLIC_SANITY_PROJECT_ID=
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2026-04-02
+```
+
+Sanity schema files live under `src/sanity/schemaTypes`, and the app-level fetch
+layer in `src/lib/content.ts` will automatically prefer Sanity data when the
+client is configured.
+
 ## Current Structure
 
 - `/` homepage with category, item, collection, and journal sections
 - `/category/[slug]` category landing pages
 - `/item/[slug]` starter editorial item pages
+- `/collections` grouped editorial recommendations
 - `/journal` journal index
+- `/about` brand and editorial-methodology page
 - `src/lib/site-data.ts` starter content model and seeded archive data
+- `src/lib/content.ts` content access layer with CMS fallback
+- `src/sanity/schemaTypes` CMS schema scaffolding
 
 ## Next Steps
 
